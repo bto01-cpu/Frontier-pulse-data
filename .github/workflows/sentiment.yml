@@ -1,0 +1,32 @@
+# Refreshes data/sentiment.json (stock + crypto Fear & Greed) every 15 minutes.
+# Small and fast: standard-library Python only, no installs.
+name: Fear and greed data
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # every 15 minutes (UTC); GitHub may start it a few minutes late
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/build_sentiment.py
+      - name: Commit if changed
+        run: |
+          git config user.name "frontier-pulse-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/sentiment.json
+          git diff --cached --quiet && echo "no changes" && exit 0
+          git commit -m "sentiment: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
