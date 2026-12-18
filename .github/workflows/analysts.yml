@@ -1,0 +1,39 @@
+# Wall Street's view (consensus rating, price targets, recent calls by major firms) for the
+# ticker page's comparison panel. Free, via yfinance. Once each weekday morning is enough:
+# analyst ratings and targets change slowly.
+name: Analyst data
+
+on:
+  schedule:
+    - cron: "17 10 * * 1-5"   # 10:17 UTC = 5:17 AM ET (6:17 in summer), weekdays
+  workflow_dispatch: {}        # run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analysts
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install yfinance pandas
+      - run: python scripts/build_analysts.py
+        env:
+          MAIN_REPO_TOKEN: ${{ secrets.MAIN_REPO_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit if changed
+        run: |
+          git config user.name "frontier-pulse-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/analysts data/names.json
+          git diff --cached --quiet && echo "no changes" && exit 0
+          git commit -m "analysts: $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q && break; sleep 5; done

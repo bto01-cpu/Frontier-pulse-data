@@ -1,0 +1,43 @@
+{
+  "_note": "Which tickers each market map shows. s = symbol used in the app; y = Yahoo symbol if different. Edit freely; the GitHub Action picks up changes on its next run.",
+  "maps": [
+    {
+      "id": "sp", "name": "S&P leaders",
+      "groups": [
+        { "name": "Technology", "items": ["NVDA", "AAPL", "MSFT", "AVGO", "ORCL", "AMD", "PLTR", "CRM", "CSCO", "IBM", "ADBE", "QCOM", "TXN", "MU", "INTC", "NOW", "ANET", "AMAT", "LRCX", "KLAC", "ADI", "PANW", "CRWD"] },
+        { "name": "Communication", "items": ["GOOGL", "META", "NFLX", "TMUS", "DIS", "VZ", "T"] },
+        { "name": "Consumer cyclical", "items": ["AMZN", "TSLA", "HD", "MCD", "BKNG", "LOW", "TJX", "SBUX", "NKE"] },
+        { "name": "Financial", "items": [{ "s": "BRK.B", "y": "BRK-B" }, "JPM", "V", "MA", "BAC", "WFC", "GS", "MS", "AXP", "BLK", "C", "SCHW"] },
+        { "name": "Healthcare", "items": ["LLY", "UNH", "JNJ", "ABBV", "MRK", "TMO", "ABT", "ISRG", "AMGN", "PFE", "DHR", "GILD"] },
+        { "name": "Consumer defensive", "items": ["WMT", "COST", "PG", "KO", "PEP", "PM", "MO"] },
+        { "name": "Industrials", "items": ["GE", "CAT", "RTX", "GEV", "HON", "UNP", "BA", "DE", "LMT", "ETN", "UPS"] },
+        { "name": "Energy", "items": ["XOM", "CVX", "COP", "EOG", "SLB"] },
+        { "name": "Utilities", "items": ["NEE", "SO", "DUK", "CEG"] },
+        { "name": "Real estate", "items": ["PLD", "AMT", "EQIX", "WELL"] },
+        { "name": "Materials", "items": ["LIN", "SHW", "APD", "NEM"] }
+      ]
+    },
+    {
+      "id": "frontier", "name": "Disruptive tech",
+      "groups": [
+        { "name": "AI chips & hardware", "items": ["NVDA", "TSM", "AVGO", "AMD", "ASML", "MU", "ARM", "SMCI"] },
+        { "name": "AI software & cloud", "items": ["MSFT", "GOOGL", "META", "PLTR", "SNOW", "CRWV", "PATH", "AI"] },
+        { "name": "Robotics & automation", "items": ["TSLA", "ISRG", "ROK", "TER", "SYM"] },
+        { "name": "Energy for AI", "items": ["GEV", "CEG", "VST", "CCJ", "OKLO", "SMR"] },
+        { "name": "Space", "items": ["RKLB", "ASTS", "PL", "LUNR"] },
+        { "name": "Quantum", "items": ["IONQ", "RGTI", "QBTS", "QUBT"] },
+        { "name": "Gene editing", "items": ["CRSP", "NTLA", "BEAM", "RXRX"] },
+        { "name": "Crypto stocks", "items": ["COIN", "MSTR", "HOOD", "CRCL", "MARA", "RIOT"] }
+      ]
+    },
+    {
+      "id": "crypto", "name": "Crypto",
+      "groups": [
+        { "name": "Store of value", "items": [{ "s": "BTC", "y": "BTC-USD" }] },
+        { "name": "Smart-contract platforms", "items": [{ "s": "ETH", "y": "ETH-USD" }, { "s": "SOL", "y": "SOL-USD" }, { "s": "BNB", "y": "BNB-USD" }, { "s": "TRX", "y": "TRX-USD" }, { "s": "ADA", "y": "ADA-USD" }, { "s": "AVAX", "y": "AVAX-USD" }, { "s": "DOT", "y": "DOT-USD" }] },
+        { "name": "Payments", "items": [{ "s": "XRP", "y": "XRP-USD" }, { "s": "XLM", "y": "XLM-USD" }, { "s": "LTC", "y": "LTC-USD" }, { "s": "BCH", "y": "BCH-USD" }, { "s": "HBAR", "y": "HBAR-USD" }] },
+        { "name": "Other", "items": [{ "s": "DOGE", "y": "DOGE-USD" }, { "s": "LINK", "y": "LINK-USD" }] }
+      ]
+    }
+  ]
+}

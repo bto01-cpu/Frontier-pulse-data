@@ -1,0 +1,41 @@
+# Pre-market and after-hours prices (data/extended.json) for the app. Runs every 15 minutes
+# during the extended sessions on weekdays. Times are UTC and cover both winter and summer
+# time: pre-market 4:00–9:30 AM ET and after hours 4:00–8:00 PM ET, plus a final pass after 8 PM.
+name: Extended-hours prices
+
+on:
+  schedule:
+    - cron: "4,19,34,49 8-14 * * 1-5"    # pre-market (and the open)
+    - cron: "4,19,34,49 20-23 * * 1-5"   # after hours
+    - cron: "4,19,34,49 0-1 * * 2-6"     # after hours, late evening ET (UTC is already next day)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: extended
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install yfinance pandas
+      - run: python scripts/build_extended.py
+        env:
+          MAIN_REPO_TOKEN: ${{ secrets.MAIN_REPO_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit if changed
+        run: |
+          git config user.name "frontier-pulse-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/extended.json
+          git diff --cached --quiet && echo "no changes" && exit 0
+          git commit -qm "extended hours: $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q && break; sleep 5; done
