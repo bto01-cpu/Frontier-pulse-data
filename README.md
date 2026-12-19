@@ -10,6 +10,9 @@ sources; nothing here is personal or AI-written.
 | `data/sentiment.json` | `scripts/build_sentiment.py` (Fear and greed data) | every 15 min |
 | `data/extended.json` | `scripts/build_extended.py` (Extended-hours prices) | every 15 min in pre-market and after hours |
 | `data/analysts/SYM.json`, `data/names.json` | `scripts/build_analysts.py` (Analyst data) | weekday mornings |
+| `data/tickers.json` | `scripts/build_tickers.py` (Ticker list; Nasdaq Trader symbol directory) | Sundays |
+
+Python tests: `python3 -m unittest discover -s tests -p 'test_*.py'`.
 
 Tickers for the market map: `data/heatmap-universe.json`. The app's watchlist and Radar picks
 are read from the app's repo by `scripts/app_lists.py` (repo secret `MAIN_REPO_TOKEN` once that
