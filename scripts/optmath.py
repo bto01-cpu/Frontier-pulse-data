@@ -163,7 +163,6 @@ def leaps_call(S, row, T, target=None):
     pc = prob_above(S, K + p, T, iv) if iv else None
     out["chanceProfit"] = r2(pc * 100) if pc is not None else None
     if target:
-        out["target"] = target
         out["profitAtTarget"] = r2((max(target - K, 0) - p) * 100)
         out["returnAtTarget"] = r2((max(target - K, 0) - p) / p * 100) if p else None
         out["sharesReturnAtTarget"] = r2((target - S) / S * 100)

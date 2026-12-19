@@ -15,6 +15,6 @@ the app's repo, bto01-cpu/Frontier-pulse (see its CLAUDE.md for every product de
   Yahoo). `options.yml` → `scripts/build_options.py` fills `data/options.json` (strikes, premiums, chances, profit;
   `scripts/optmath.py`) for the option plays in the app's `data/plays.json`: covered calls / cash-secured puts every
   30 min in market hours, LEAPS and straddles/strangles after the close. Only symbols and play settings are read
-  from the app's repo; nothing AI-written is copied here.
+  from the app's repo; only computed numbers are written here.
 - yfinance is unofficial: if Yahoo changes something, fix the script.
 - `LICENSE` is "All rights reserved". Keep it.
