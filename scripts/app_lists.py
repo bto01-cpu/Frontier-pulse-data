@@ -51,3 +51,22 @@ def radar_picks():
         return [str(p["symbol"]).upper() for p in d.get("picks", [])]
     except Exception:  # noqa: BLE001
         return []
+
+
+def plays_symbols():
+    """Every symbol in the current Frontier Plays (data/plays.json in the app's repo)."""
+    return [p["symbol"] for p in plays_picks()]
+
+
+def plays_picks():
+    """[{symbol, strategy, dte, delta, eventDate, expectedMovePct, target, play}] for every pick."""
+    d = _fetch("data/plays.json")
+    out = []
+    try:
+        for key, play in (d.get("plays") or {}).items():
+            for p in play.get("picks") or []:
+                if isinstance(p, dict) and p.get("symbol"):
+                    out.append({**p, "symbol": str(p["symbol"]).upper(), "play": key})
+    except Exception:  # noqa: BLE001
+        return []
+    return out
