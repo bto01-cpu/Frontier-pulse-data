@@ -1,0 +1,41 @@
+# Frontier Plays: the screen Claude's plays start from (trend, momentum, breakouts, pullbacks,
+# volume, beta, short interest, earnings dates, implied volatility) for US disruptive-tech
+# stocks. yfinance, no key. Weekdays before the open for the daily plays, and Sunday
+# afternoon for the weekly plays (the Claude tasks live in the app's repo).
+name: Plays setups
+
+on:
+  schedule:
+    - cron: "41 10 * * 1-5"   # 5:41 AM ET (6:41 in summer), weekdays
+    - cron: "41 20 * * 0"     # Sunday 3:41 PM ET, before the weekly plays
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: setups
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install yfinance pandas
+      - run: python scripts/build_setups.py
+        env:
+          MAIN_REPO_TOKEN: ${{ secrets.MAIN_REPO_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit if changed
+        run: |
+          git config user.name "frontier-pulse-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/setups.json
+          git diff --cached --quiet && echo "no changes" && exit 0
+          git commit -m "setups: $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q && break; sleep 5; done

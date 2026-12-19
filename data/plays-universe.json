@@ -1,0 +1,20 @@
+{
+  "_note": "Stocks the Frontier Plays screen (scripts/build_setups.py) scans each weekday: US-listed disruptive and emerging tech. The app's watchlist, today's Radar picks and the current plays are added automatically. Edit freely; no crypto (owner's choice). y = Yahoo symbol if different.",
+  "themes": {
+    "AI chips & hardware": ["NVDA", "AMD", "AVGO", "TSM", "ARM", "MRVL", "MU", "SMCI", "QCOM", "INTC", "ALAB", "CRDO", "SNDK", "WDC", "STX", "DELL", "HPE", "VRT", "ANET", "CLS", "COHR", "LITE", "CIEN", "AAOI"],
+    "Semiconductor equipment": ["ASML", "AMAT", "LRCX", "KLAC", "TER", "ONTO", "ACMR", "ENTG"],
+    "AI software & cloud": ["MSFT", "GOOGL", "META", "AMZN", "ORCL", "PLTR", "SNOW", "CRWV", "NBIS", "PATH", "AI", "DDOG", "MDB", "NOW", "APP", "SOUN", "BBAI", "TEM", "IREN", "CIFR", "WULF", "APLD"],
+    "Cybersecurity": ["CRWD", "PANW", "ZS", "NET", "FTNT", "S", "OKTA"],
+    "Robotics & automation": ["TSLA", "ISRG", "ROK", "SYM", "SERV", "RR", "PRCT", "ZBRA", "CGNX"],
+    "Energy for AI": ["GEV", "CEG", "VST", "TLN", "CCJ", "OKLO", "SMR", "NNE", "LEU", "BWXT", "BE", "FLNC", "EOSE", "PWR", "ETN", "NRG"],
+    "Space & defense tech": ["RKLB", "ASTS", "PL", "LUNR", "RDW", "KTOS", "AVAV", "IRDM", "SATS", "FLY", "PLTR"],
+    "Quantum": ["IONQ", "RGTI", "QBTS", "QUBT", "IBM"],
+    "Fintech & crypto stocks": ["COIN", "HOOD", "SOFI", "AFRM", "CRCL", "MSTR", "MARA", "RIOT", "CLSK", "GLXY", "XYZ", "PYPL"],
+    "Gene editing & AI biotech": ["CRSP", "NTLA", "BEAM", "RXRX", "TWST", "ILMN", "ABCL"],
+    "EVs, batteries & mobility": ["RIVN", "LCID", "QS", "JOBY", "ACHR", "UBER", "MP"]
+  },
+  "etfs": {
+    "_note": "Used as leaders/benchmarks (beta, sympathy) and as LEAPS candidates.",
+    "list": ["QQQ", "SMH", "SOXX", "ARKK", "IGV", "UFO", "QTUM", "URA", "BOTZ"]
+  }
+}

@@ -1,0 +1,47 @@
+# Frontier Plays option numbers (strikes, premiums, yields, chances, expected profit) from
+# Yahoo's option chains, ~15 min delayed. yfinance, no key; free here because this repo is public.
+#  • Covered calls + cash-secured puts: every 30 minutes in market hours (the script skips
+#    runs outside 9:30 AM–4:05 PM ET, which covers both standard and daylight time).
+#  • Everything, including LEAPS and straddles/strangles: once after each close, and Sunday
+#    evening after the weekly plays are picked.
+name: Plays options
+
+on:
+  schedule:
+    - cron: "15,45 13-21 * * 1-5"  # market hours (the script checks the exact ET time)
+    - cron: "23 21 * * 1-5"        # after the close: all option plays
+    - cron: "47 23 * * 0"          # Sunday evening, after the weekly plays
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: options
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install yfinance pandas
+      - name: Build
+        run: |
+          if [ "${{ github.event.schedule }}" = "15,45 13-21 * * 1-5" ]; then python scripts/build_options.py; else python scripts/build_options.py --all; fi
+        env:
+          MAIN_REPO_TOKEN: ${{ secrets.MAIN_REPO_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit if changed
+        run: |
+          git config user.name "frontier-pulse-bot"
+          git config user.email "actions@users.noreply.github.com"
+          [ -f data/options.json ] || exit 0
+          git add data/options.json
+          git diff --cached --quiet && echo "no changes" && exit 0
+          git commit -m "options: $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q && break; sleep 5; done
