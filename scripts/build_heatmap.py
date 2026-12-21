@@ -149,8 +149,9 @@ def assemble(universe, caps, ch, sample):
             items = [{"s": i["s"], "cap": caps.get(i["y"], 0), "ch": ch.get(i["y"], {})} for i in g["items"]]
             groups.append({"name": g["name"], "items": items})
         out = {"id": m["id"], "name": m["name"], "groups": groups}
-        if m.get("minGroupShare"):
-            out["minGroupShare"] = m["minGroupShare"]
+        for k in ("minGroupShare", "maxGroupShare"):
+            if m.get(k):
+                out[k] = m[k]
         maps.append(out)
     return {"sample": sample, "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "periods": PERIODS, "maps": maps}
