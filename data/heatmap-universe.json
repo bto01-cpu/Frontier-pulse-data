@@ -1,5 +1,5 @@
 {
-  "_note": "Which tickers each market map shows. s = symbol used in the app; y = Yahoo symbol if different. Edit freely; the GitHub Action picks up changes on its next run.",
+  "_note": "Which tickers each market map shows. s = symbol used in the app; y = Yahoo symbol if different. Edit freely; the GitHub Action picks up changes on its next run. minGroupShare (optional, per map) gives every group at least that share of the map, so small sectors stay visible.",
   "maps": [
     {
       "id": "sp", "name": "S&P leaders",
@@ -18,14 +18,14 @@
       ]
     },
     {
-      "id": "frontier", "name": "Disruptive tech",
+      "id": "frontier", "name": "Disruptive tech", "minGroupShare": 0.07,
       "groups": [
         { "name": "AI chips & hardware", "items": ["NVDA", "TSM", "AVGO", "AMD", "ASML", "MU", "ARM", "SMCI"] },
         { "name": "AI software & cloud", "items": ["MSFT", "GOOGL", "META", "PLTR", "SNOW", "CRWV", "PATH", "AI"] },
         { "name": "Robotics & automation", "items": ["TSLA", "ISRG", "ROK", "TER", "SYM"] },
         { "name": "Energy for AI", "items": ["GEV", "CEG", "VST", "CCJ", "OKLO", "SMR"] },
-        { "name": "Space", "items": ["RKLB", "ASTS", "PL", "LUNR"] },
-        { "name": "Quantum", "items": ["IONQ", "RGTI", "QBTS", "QUBT"] },
+        { "name": "Space", "note": "Launch providers, satellite networks and space tech", "items": ["SPCX", "RKLB", "ASTS", "VSAT", "GSAT", "PL", "FLY", "VOYG", "KRMN", "RDW", "LUNR", "BKSY"] },
+        { "name": "Quantum", "note": "Quantum computing, quantum-safe cryptography and related tech", "items": ["IONQ", "RGTI", "QBTS", "QUBT", "INFQ", "XNDU", "ARQQ", "LAES", "BTQ"] },
         { "name": "Gene editing", "items": ["CRSP", "NTLA", "BEAM", "RXRX"] },
         { "name": "Crypto stocks", "items": ["COIN", "MSTR", "HOOD", "CRCL", "MARA", "RIOT"] }
       ]
