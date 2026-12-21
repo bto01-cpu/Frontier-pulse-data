@@ -1,42 +1,42 @@
 {
-  "_note": "Which tickers each market map shows. s = symbol used in the app; y = Yahoo symbol if different. Edit freely; the GitHub Action picks up changes on its next run. minGroupShare (optional, per map) gives every group at least that share of the map, so small sectors stay visible; maxGroupShare caps the biggest group (BTC on the crypto map).",
+  "_note": "Which tickers each market map shows. s = symbol used in the app; y = Yahoo symbol if different. Every sector keeps at least 10 names so a zoomed sector is never sparse. Edit freely; the GitHub Action picks up changes on its next run. minGroupShare (optional, per map) gives every group at least that share of the map, so small sectors stay visible; maxGroupShare caps the biggest group (BTC on the crypto map).",
   "maps": [
     {
       "id": "sp", "name": "S&P leaders",
       "groups": [
         { "name": "Technology", "items": ["NVDA", "AAPL", "MSFT", "AVGO", "ORCL", "AMD", "PLTR", "CRM", "CSCO", "IBM", "ADBE", "QCOM", "TXN", "MU", "INTC", "NOW", "ANET", "AMAT", "LRCX", "KLAC", "ADI", "PANW", "CRWD"] },
-        { "name": "Communication", "items": ["GOOGL", "META", "NFLX", "TMUS", "DIS", "VZ", "T"] },
-        { "name": "Consumer cyclical", "items": ["AMZN", "TSLA", "HD", "MCD", "BKNG", "LOW", "TJX", "SBUX", "NKE"] },
+        { "name": "Communication", "items": ["GOOGL", "META", "NFLX", "TMUS", "DIS", "VZ", "T", "CMCSA", "CHTR", "EA"] },
+        { "name": "Consumer cyclical", "items": ["AMZN", "TSLA", "HD", "MCD", "BKNG", "LOW", "TJX", "SBUX", "NKE", "GM", "MAR", "CMG"] },
         { "name": "Financial", "items": [{ "s": "BRK.B", "y": "BRK-B" }, "JPM", "V", "MA", "BAC", "WFC", "GS", "MS", "AXP", "BLK", "C", "SCHW"] },
         { "name": "Healthcare", "items": ["LLY", "UNH", "JNJ", "ABBV", "MRK", "TMO", "ABT", "ISRG", "AMGN", "PFE", "DHR", "GILD"] },
-        { "name": "Consumer defensive", "items": ["WMT", "COST", "PG", "KO", "PEP", "PM", "MO"] },
+        { "name": "Consumer defensive", "items": ["WMT", "COST", "PG", "KO", "PEP", "PM", "MO", "MDLZ", "CL", "KMB"] },
         { "name": "Industrials", "items": ["GE", "CAT", "RTX", "GEV", "HON", "UNP", "BA", "DE", "LMT", "ETN", "UPS"] },
-        { "name": "Energy", "items": ["XOM", "CVX", "COP", "EOG", "SLB"] },
-        { "name": "Utilities", "items": ["NEE", "SO", "DUK", "CEG"] },
-        { "name": "Real estate", "items": ["PLD", "AMT", "EQIX", "WELL"] },
-        { "name": "Materials", "items": ["LIN", "SHW", "APD", "NEM"] }
+        { "name": "Energy", "items": ["XOM", "CVX", "COP", "EOG", "SLB", "PSX", "MPC", "VLO", "OXY", "WMB"] },
+        { "name": "Utilities", "items": ["NEE", "SO", "DUK", "CEG", "AEP", "SRE", "D", "EXC", "XEL", "PEG"] },
+        { "name": "Real estate", "items": ["PLD", "AMT", "EQIX", "WELL", "PSA", "O", "SPG", "CCI", "DLR", "VICI"] },
+        { "name": "Materials", "items": ["LIN", "SHW", "APD", "NEM", "ECL", "FCX", "CTVA", "DD", "NUE", "MLM"] }
       ]
     },
     {
       "id": "frontier", "name": "Disruptive tech", "minGroupShare": 0.07,
       "groups": [
-        { "name": "AI chips & hardware", "items": ["NVDA", "TSM", "AVGO", "AMD", "ASML", "MU", "ARM", "SMCI"] },
-        { "name": "AI software & cloud", "items": ["MSFT", "GOOGL", "META", "PLTR", "SNOW", "CRWV", "PATH", "AI"] },
-        { "name": "Robotics & automation", "items": ["TSLA", "ISRG", "ROK", "TER", "SYM"] },
-        { "name": "Energy for AI", "items": ["GEV", "CEG", "VST", "CCJ", "OKLO", "SMR"] },
+        { "name": "AI chips & hardware", "items": ["NVDA", "TSM", "AVGO", "AMD", "ASML", "MU", "ARM", "SMCI", "MRVL", "INTC"] },
+        { "name": "AI software & cloud", "items": ["MSFT", "GOOGL", "META", "PLTR", "SNOW", "CRWV", "PATH", "AI", "ORCL", "NOW"] },
+        { "name": "Robotics & automation", "items": ["TSLA", "ISRG", "ROK", "TER", "SYM", "PRCT", "SERV", "ZBRA", "CGNX", "EMR"] },
+        { "name": "Energy for AI", "items": ["GEV", "CEG", "VST", "CCJ", "OKLO", "SMR", "BE", "NRG", "TLN", "LEU"] },
         { "name": "Space", "note": "Launch providers, satellite networks and space tech", "items": ["SPCX", "RKLB", "ASTS", "VSAT", "GSAT", "PL", "FLY", "VOYG", "KRMN", "RDW", "LUNR", "BKSY"] },
-        { "name": "Quantum", "note": "Quantum computing, quantum-safe cryptography and related tech", "items": ["IONQ", "RGTI", "QBTS", "QUBT", "INFQ", "XNDU", "ARQQ", "LAES", "BTQ"] },
-        { "name": "Gene editing", "items": ["CRSP", "NTLA", "BEAM", "RXRX"] },
-        { "name": "Crypto stocks", "items": ["COIN", "MSTR", "HOOD", "CRCL", "MARA", "RIOT"] }
+        { "name": "Quantum", "note": "Quantum computing, quantum-safe cryptography and related tech", "items": ["IONQ", "RGTI", "QBTS", "QUBT", "INFQ", "XNDU", "ARQQ", "LAES", "BTQ", "IBM"] },
+        { "name": "Gene editing", "items": ["CRSP", "NTLA", "BEAM", "RXRX", "EDIT", "TWST", "DNA", "SANA", "ILMN", "CRBU"] },
+        { "name": "Crypto stocks", "items": ["COIN", "MSTR", "HOOD", "CRCL", "MARA", "RIOT", "CLSK", "CORZ", "IREN", "HUT"] }
       ]
     },
     {
       "id": "crypto", "name": "Crypto", "maxGroupShare": 0.4,
       "groups": [
-        { "name": "Store of value", "items": [{ "s": "BTC", "y": "BTC-USD" }] },
-        { "name": "Smart-contract platforms", "items": [{ "s": "ETH", "y": "ETH-USD" }, { "s": "SOL", "y": "SOL-USD" }, { "s": "BNB", "y": "BNB-USD" }, { "s": "TRX", "y": "TRX-USD" }, { "s": "ADA", "y": "ADA-USD" }, { "s": "AVAX", "y": "AVAX-USD" }, { "s": "DOT", "y": "DOT-USD" }] },
-        { "name": "Payments", "items": [{ "s": "XRP", "y": "XRP-USD" }, { "s": "XLM", "y": "XLM-USD" }, { "s": "LTC", "y": "LTC-USD" }, { "s": "BCH", "y": "BCH-USD" }, { "s": "HBAR", "y": "HBAR-USD" }] },
-        { "name": "Other", "items": [{ "s": "DOGE", "y": "DOGE-USD" }, { "s": "LINK", "y": "LINK-USD" }] }
+        { "name": "Store of value", "items": [{ "s": "BTC", "y": "BTC-USD" }, { "s": "BCH", "y": "BCH-USD" }, { "s": "LTC", "y": "LTC-USD" }, { "s": "XMR", "y": "XMR-USD" }, { "s": "ETC", "y": "ETC-USD" }, { "s": "ZEC", "y": "ZEC-USD" }, { "s": "DASH", "y": "DASH-USD" }, { "s": "PAXG", "y": "PAXG-USD" }, { "s": "XAUT", "y": "XAUT-USD" }, { "s": "KAS", "y": "KAS-USD" }] },
+        { "name": "Smart-contract platforms", "items": [{ "s": "ETH", "y": "ETH-USD" }, { "s": "SOL", "y": "SOL-USD" }, { "s": "BNB", "y": "BNB-USD" }, { "s": "TRX", "y": "TRX-USD" }, { "s": "ADA", "y": "ADA-USD" }, { "s": "AVAX", "y": "AVAX-USD" }, { "s": "DOT", "y": "DOT-USD" }, { "s": "SUI", "y": "SUI-USD" }, { "s": "NEAR", "y": "NEAR-USD" }, { "s": "APT", "y": "APT-USD" }] },
+        { "name": "Payments", "items": [{ "s": "XRP", "y": "XRP-USD" }, { "s": "XLM", "y": "XLM-USD" }, { "s": "HBAR", "y": "HBAR-USD" }, { "s": "ALGO", "y": "ALGO-USD" }, { "s": "CRO", "y": "CRO-USD" }, { "s": "XDC", "y": "XDC-USD" }, { "s": "QNT", "y": "QNT-USD" }, { "s": "IOTA", "y": "IOTA-USD" }, { "s": "FLR", "y": "FLR-USD" }, { "s": "XTZ", "y": "XTZ-USD" }] },
+        { "name": "Other", "items": [{ "s": "DOGE", "y": "DOGE-USD" }, { "s": "LINK", "y": "LINK-USD" }, { "s": "SHIB", "y": "SHIB-USD" }, { "s": "AAVE", "y": "AAVE-USD" }, { "s": "FIL", "y": "FIL-USD" }, { "s": "INJ", "y": "INJ-USD" }, { "s": "FET", "y": "FET-USD" }, { "s": "RENDER", "y": "RENDER-USD" }, { "s": "ONDO", "y": "ONDO-USD" }, { "s": "UNI", "y": "UNI7083-USD" }] }
       ]
     }
   ]
