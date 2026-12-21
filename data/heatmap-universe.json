@@ -1,5 +1,5 @@
 {
-  "_note": "Which tickers each market map shows. s = symbol used in the app; y = Yahoo symbol if different. Edit freely; the GitHub Action picks up changes on its next run. minGroupShare (optional, per map) gives every group at least that share of the map, so small sectors stay visible.",
+  "_note": "Which tickers each market map shows. s = symbol used in the app; y = Yahoo symbol if different. Edit freely; the GitHub Action picks up changes on its next run. minGroupShare (optional, per map) gives every group at least that share of the map, so small sectors stay visible; maxGroupShare caps the biggest group (BTC on the crypto map).",
   "maps": [
     {
       "id": "sp", "name": "S&P leaders",
@@ -31,7 +31,7 @@
       ]
     },
     {
-      "id": "crypto", "name": "Crypto",
+      "id": "crypto", "name": "Crypto", "maxGroupShare": 0.4,
       "groups": [
         { "name": "Store of value", "items": [{ "s": "BTC", "y": "BTC-USD" }] },
         { "name": "Smart-contract platforms", "items": [{ "s": "ETH", "y": "ETH-USD" }, { "s": "SOL", "y": "SOL-USD" }, { "s": "BNB", "y": "BNB-USD" }, { "s": "TRX", "y": "TRX-USD" }, { "s": "ADA", "y": "ADA-USD" }, { "s": "AVAX", "y": "AVAX-USD" }, { "s": "DOT", "y": "DOT-USD" }] },
