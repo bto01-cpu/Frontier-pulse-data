@@ -75,11 +75,46 @@ def build_real(universe):
         except Exception as e:  # one bad symbol shouldn't sink the whole map
             print(f"price data failed for {y}: {e}")
             ch[y] = {}
-        try:
-            caps[y] = float(yf.Ticker(y).fast_info["marketCap"] or 0)
-        except Exception:
-            caps[y] = 0.0
+        caps[y] = market_cap(yf, y)
+    # Yahoo often has no market cap for coins (every crypto tile came out 0, which shrank BTC to a
+    # sliver). Fill the gaps from CoinGecko's free, keyless markets list (one call).
+    missing = [y for y in ysyms if y.endswith("-USD") and not caps.get(y)]
+    if missing:
+        cg = coingecko_caps()
+        for y in missing:
+            caps[y] = cg.get(y[:-4].lower(), 0.0)
     return caps, ch
+
+
+def market_cap(yf, y):
+    t = yf.Ticker(y)
+    for get in (lambda: t.fast_info["marketCap"], lambda: t.info.get("marketCap")):
+        try:
+            v = float(get() or 0)
+            if v > 0:
+                return v
+        except Exception:
+            pass
+    return 0.0
+
+
+def coingecko_caps():
+    """symbol (lower case) -> market cap in USD for the top 250 coins; the biggest coin wins a shared symbol."""
+    import urllib.request
+    url = "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250&page=1"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "frontier-pulse-data", "Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            rows = json.load(r)
+    except Exception as e:
+        print(f"CoinGecko caps failed: {e}")
+        return {}
+    out = {}
+    for row in rows:
+        sym = str(row.get("symbol", "")).lower()
+        if sym and sym not in out and row.get("market_cap"):
+            out[sym] = float(row["market_cap"])
+    return out
 
 
 def build_sample(universe):
@@ -113,7 +148,10 @@ def assemble(universe, caps, ch, sample):
         for g in m["groups"]:
             items = [{"s": i["s"], "cap": caps.get(i["y"], 0), "ch": ch.get(i["y"], {})} for i in g["items"]]
             groups.append({"name": g["name"], "items": items})
-        maps.append({"id": m["id"], "name": m["name"], "groups": groups})
+        out = {"id": m["id"], "name": m["name"], "groups": groups}
+        if m.get("minGroupShare"):
+            out["minGroupShare"] = m["minGroupShare"]
+        maps.append(out)
     return {"sample": sample, "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "periods": PERIODS, "maps": maps}
 
