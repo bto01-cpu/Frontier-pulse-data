@@ -117,7 +117,8 @@ def compute(p, t, today, earnings):
             return None
         out.update(optmath.leaps_call(S, r, T, p.get("target"))); used = [r]
     out["iv"] = round(sum(x["iv"] for x in used) / len(used), 3)
-    out["notes"] = flags(used, expiry, earnings)
+    # A year-plus LEAPS always spans several reports, so the earnings warning only matters for short options.
+    out["notes"] = flags(used, expiry, None if strat == "leaps-call" else earnings)
     return out
 
 
