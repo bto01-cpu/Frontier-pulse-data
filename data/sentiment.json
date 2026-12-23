@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-23T11:20:57Z",
+ "generatedAt": "2026-12-23T12:01:12Z",
  "stocks": {
   "value": 44.0,
   "label": "fear",
   "source": "CNN",
-  "asOf": "2026-12-23T11:03:01+00:00",
+  "asOf": "2026-12-23T11:43:16+00:00",
   "prevClose": 44.1142857142857,
   "weekAgo": 28.2,
   "monthAgo": 14.8805860805861
@@ -13,7 +13,7 @@
   "value": 9.0,
   "label": "Extreme fear",
   "source": "CoinMarketCap",
-  "asOf": "2026-12-23T11:08:10Z",
-  "weekAgo": 4.0
+  "asOf": "2026-12-23T11:53:10.049Z",
+  "weekAgo": 5.0
  }
 }
