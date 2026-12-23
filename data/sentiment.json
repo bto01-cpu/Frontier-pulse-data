@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T05:28:49Z",
+ "generatedAt": "2026-12-23T06:14:23Z",
  "stocks": {
   "value": 44.0,
   "label": "fear",
@@ -13,7 +13,7 @@
   "value": 9.0,
   "label": "Extreme fear",
   "source": "CoinMarketCap",
-  "asOf": "2026-12-23T05:23:10Z",
-  "weekAgo": 4.0
+  "asOf": "2026-12-23T06:08:10.022Z",
+  "weekAgo": 5.0
  }
 }
