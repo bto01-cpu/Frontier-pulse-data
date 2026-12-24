@@ -1,19 +1,19 @@
 {
- "generatedAt": "2026-12-24T14:18:39Z",
+ "generatedAt": "2026-12-24T15:12:19Z",
  "stocks": {
-  "value": 52.9,
+  "value": 54.0,
   "label": "neutral",
   "source": "CNN",
-  "asOf": "2026-12-24T13:59:25+00:00",
+  "asOf": "2026-12-24T14:58:10+00:00",
   "prevClose": 48.7428571428571,
   "weekAgo": 37.4,
   "monthAgo": 10.9613019891501
  },
  "crypto": {
-  "value": 10.0,
+  "value": 11.0,
   "label": "Extreme fear",
   "source": "CoinMarketCap",
-  "asOf": "2026-12-24T14:08:10Z",
-  "weekAgo": 5.0
+  "asOf": "2026-12-24T15:08:10.037Z",
+  "weekAgo": 4.0
  }
 }
