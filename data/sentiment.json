@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T21:16:09Z",
+ "generatedAt": "2027-01-01T21:55:55Z",
  "stocks": {
   "value": 40.7,
   "label": "fear",
@@ -10,10 +10,10 @@
   "monthAgo": 32.4571428571429
  },
  "crypto": {
-  "value": 14.0,
+  "value": 13.0,
   "label": "Extreme fear",
   "source": "CoinMarketCap",
-  "asOf": "2027-01-01T21:08:10.022Z",
-  "weekAgo": 11.0
+  "asOf": "2027-01-01T21:38:10Z",
+  "weekAgo": 12.0
  }
 }
